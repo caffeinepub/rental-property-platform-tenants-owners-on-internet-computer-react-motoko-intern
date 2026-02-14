@@ -1,0 +1,70 @@
+{
+  "kind": "build_request",
+  "title": "Fix Shadcn/Radix Select empty-string value error and redeploy",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-18",
+      "text": "Fix the recurring Radix/Shadcn Select runtime error \"A <Select.Item /> must have a value prop that is not an empty string\" by removing any <SelectItem value=\"\"> usages and ensuring Select components use a non-empty sentinel value (or undefined) for the \"clear/default/all\" option, while preserving the current filter behavior and placeholder rendering.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user"
+        ],
+        "quotes": [
+          "A <Select.Item /> must have a value prop that is not an empty string... why always show this error fix it and make it live soon"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No console/runtime error is emitted from Radix/Shadcn Select during normal usage of the app (including opening filter dropdowns and clearing filters).",
+        "In frontend/src/components/properties/PropertySearchFilters.tsx, the \"All types\" and \"Default\" options no longer use an empty string value, and selecting them clears the corresponding filter (propertyType/sortBy) and shows the placeholder text again.",
+        "hasActiveFilters and Clear Filters behavior remain correct after the change (Clear Filters hides when nothing is active; shows when any filter is active)."
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Audit other Select usages in the frontend and update any additional SelectItem definitions that use an empty string value so they comply with Radix/Shadcn requirements, without changing user-facing behavior.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user"
+        ],
+        "quotes": [
+          "A <Select.Item /> must have a value prop that is not an empty string."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A repo-wide search shows no remaining <SelectItem value=\"\"> usage in the frontend code.",
+        "All updated Select components still allow users to return to an unselected/default state (when applicable) without errors."
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Ship the fix by producing a new production deployment so the live environment no longer shows the Select empty-string error.",
+      "target": "unknown",
+      "source": {
+        "messageIds": [
+          "msg-user"
+        ],
+        "quotes": [
+          "fix it and make it live soon"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new live build is deployed and the Select empty-string error is no longer reproducible in the production preview/live URL."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any files under frontend/src/components/ui (shadcn UI components are read-only in this environment).",
+    "Keep the existing Internet Identity auth flow and backend canister interface unchanged (this is a frontend-only runtime error fix)."
+  ],
+  "nonGoals": [
+    "Adding new filters or changing the property search UX beyond what is required to eliminate the Select error.",
+    "Backend schema or Motoko canister changes."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

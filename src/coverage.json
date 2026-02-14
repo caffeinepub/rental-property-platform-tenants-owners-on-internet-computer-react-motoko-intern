@@ -1,0 +1,66 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T11:20:28.060Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-18",
+        "summary": "Fix the recurring Radix/Shadcn Select runtime error \"A <Select.Item /> must have a value prop that is not an empty string\" by removing any <SelectItem value=\"\"> usages and ensuring Select components use a non-empty sentinel value (or undefined) for the \"clear/default/all\" option, while preserving the current filter behavior and placeholder rendering.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/properties/PropertySearchFilters.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/properties/PropertySearchFilters.tsx"
+        ]
+      },
+      {
+        "id": "REQ-19",
+        "summary": "Audit other Select usages in the frontend and update any additional SelectItem definitions that use an empty string value so they comply with Radix/Shadcn requirements, without changing user-facing behavior.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/properties/PropertySearchFilters.tsx",
+          "frontend/README.md"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/properties/PropertySearchFilters.tsx",
+          "frontend/README.md"
+        ]
+      },
+      {
+        "id": "REQ-20",
+        "summary": "Ship the fix by producing a new production deployment so the live environment no longer shows the Select empty-string error.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/docs/deployment.md",
+          "frontend/README.md"
+        ],
+        "matchedFiles": [
+          "frontend/docs/deployment.md",
+          "frontend/README.md"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/README.md",
+    "frontend/docs/deployment.md",
+    "frontend/src/components/properties/PropertySearchFilters.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

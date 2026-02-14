@@ -1,0 +1,62 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Remove empty-string SelectItem values to stop Radix/Shadcn Select runtime error",
+  "requirements": [
+    {
+      "id": "REQ-18",
+      "summary": "Replace empty-string SelectItem values in PropertySearchFilters with a non-empty clear sentinel and ensure clearing restores placeholder + filter behavior without runtime errors.",
+      "acceptanceCriteria": [
+        "No console/runtime error is emitted from Radix/Shadcn Select during normal usage of the app (including opening filter dropdowns and clearing filters).",
+        "In frontend/src/components/properties/PropertySearchFilters.tsx, the \"All types\" and \"Default\" options no longer use an empty string value, and selecting them clears the corresponding filter (propertyType/sortBy) and shows the placeholder text again.",
+        "hasActiveFilters and Clear Filters behavior remain correct after the change (Clear Filters hides when nothing is active; shows when any filter is active)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/properties/PropertySearchFilters.tsx",
+          "operation": "modify",
+          "description": "Update Property Type and Sort By Selects to stop using empty-string values: introduce a non-empty sentinel value for the clear/default option (e.g., \"__clear__\") and map that selection to undefined in onValueChange so placeholders render again; also remove value fallbacks that force \"\" (pass undefined when cleared) while preserving existing filtering/sorting and Clear Filters/hasActiveFilters behavior. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Audit the frontend for any other SelectItem value=\"\" usage and replace with compliant non-empty sentinel values without changing UX.",
+      "acceptanceCriteria": [
+        "A repo-wide search shows no remaining <SelectItem value=\"\"> usage in the frontend code.",
+        "All updated Select components still allow users to return to an unselected/default state (when applicable) without errors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/properties/PropertySearchFilters.tsx",
+          "operation": "modify",
+          "description": "After auditing the codebase, ensure this file (and any other Selects within it) remains compliant: no SelectItem uses an empty string value, and clear/default selections still return to an unselected state (placeholder shown) via sentinel-to-undefined mapping. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/README.md",
+          "operation": "modify",
+          "description": "Add a short developer note documenting the Radix/Shadcn Select constraint (SelectItem value must be non-empty) and the project’s standard pattern for 'All/Default/Clear' options (use a non-empty sentinel and convert to undefined so placeholders reappear), to prevent regressions. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Prepare the repo for shipping the fix by documenting the production deployment steps for the frontend build used by the live environment.",
+      "acceptanceCriteria": [
+        "A new live build is deployed and the Select empty-string error is no longer reproducible in the production preview/live URL."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/docs/deployment.md",
+          "operation": "create",
+          "description": "Document the exact steps to produce a new production frontend build and redeploy it for this project (including verifying the fix in the deployed URL and checking browser console logs for the previous Select error)."
+        },
+        {
+          "path": "frontend/README.md",
+          "operation": "modify",
+          "description": "Link to the new frontend/docs/deployment.md and note the post-deploy verification checklist (open filter dropdowns, select clear/default options, clear filters, confirm no Radix/Shadcn Select empty-string error in console)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "frontend/src/components/properties/PropertyForm.tsx": "Property creation and editing form with validation, image picker, and all required fields; uses PropertyType enum from backend.",
+  "frontend/src/components/requests/OwnerRequestsTable.tsx": "Table component for owners to view and manage rental requests per property with accept/reject actions; uses RentalRequestStatus enum from backend.",
+  "frontend/src/components/requests/RequestActionPanel.tsx": "Panel for tenants to send rental requests with duplicate prevention; now handles loading and error states for tenant requests query gracefully.",
+  "frontend/src/components/auth/RoleGuard.tsx": "Wrapper component that enforces role-based access control using AppUserRole enum from backend.",
+  "frontend/src/pages/owner/OwnerDashboardPage.tsx": "Owner dashboard with stats and rental requests table; now includes error handling for stats and properties queries with normalized messages.",
+  "frontend/src/pages/owner/OwnerPropertiesPage.tsx": "Owner property management page with create/edit/delete functionality; uses AppUserRole enum for role guard.",
+  "frontend/src/pages/tenant/TenantDashboardPage.tsx": "Tenant dashboard with stats, saved properties, and rental requests tabs; now includes error states with normalized messages for all queries.",
+  "frontend/src/hooks/useAuthSession.ts": "Convenience hook combining Internet Identity state with user profile, providing authentication context and role checks using AppUserRole enum.",
+  "frontend/src/components/auth/ProfileSetupModal.tsx": "Modal dialog for first-time profile setup with role selection using AppUserRole enum values.",
+  "frontend/src/hooks/useCurrentUserProfile.ts": "Hook for fetching and saving user profiles; now only queries backend when user is authenticated (not anonymous) to prevent unauthorized traps.",
+  "frontend/src/lib/errorHandling.ts": "Enhanced error normalization utility that handles IC canister traps, rejection messages, and nested error objects, converting them to user-friendly English messages.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations with authentication checks, error normalization, defensive data sanitization (filtering null entries), and proper cache invalidation.",
+  "frontend/src/components/wishlist/SaveButton.tsx": "Save/unsave button for properties with optimistic UI updates; now shows loading spinner during operations and handles errors with normalized messages.",
+  "frontend/src/pages/properties/PropertyDetailPage.tsx": "Property detail page with image gallery, description, and action panels; now includes enhanced error handling with normalized messages for missing or failed property loads.",
+  "frontend/src/components/properties/PropertySearchFilters.tsx": "Property search filters component with city, pincode, property type, sort by, and price range inputs; uses non-empty sentinel values for Select clear options to comply with Radix UI constraints.",
+  "frontend/README.md": "Main frontend documentation with project overview, setup instructions, architecture details, and critical developer notes about Radix UI Select component constraints and the sentinel pattern for clear/default options.",
+  "frontend/docs/deployment.md": "Comprehensive deployment guide with step-by-step instructions for building and deploying the frontend to Internet Computer, including post-deployment verification checklist and troubleshooting for Select component errors."
+}

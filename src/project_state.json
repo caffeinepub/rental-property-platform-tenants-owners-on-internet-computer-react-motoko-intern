@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Build a production-ready rental property platform (tenants + owners) using React + Tailwind frontend, Node/Express backend, MongoDB/Mongoose, JWT + Google OAuth auth, Cloudinary image uploads, and deployment-ready structure (Vercel + Render).",
+  "architectural_notes": [
+    "Tech stack: React + Tailwind (client), Node.js + Express (server), MongoDB + Mongoose (DB).",
+    "Auth: JWT for API auth plus Google OAuth 2.0 login; passwords hashed with bcrypt; role-based access (tenant/owner).",
+    "Media: Property images uploaded to Cloudinary (multiple images).",
+    "Core domain collections: Users, Properties, RentalRequests, SavedProperties.",
+    "Structure: client/ and server/ with server organized into controllers/, routes/, models/, middleware/.",
+    "Deployment target: Vercel (frontend) + Render (backend); environment variables required for secrets and integrations."
+  ],
+  "known_issues": [
+    "UI error: Radix/Shadcn Select throws \"<Select.Item /> must have a value prop that is not an empty string\" repeatedly (likely due to SelectItem having value=\"\" or placeholder/clear option implemented incorrectly)."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-implement-user-authentication-using-internet-identity-ii-and-persist-a-user-profile-in-the-motoko-canister-with-name-email-optional-phone-optional-and-role-tenant-owner-ensure-first-time-login-forces-role-selection-and-profile-completion",
+      "title": "Implement user authentication using Internet Identity (II) and persist a user profile in the Motoko canister with: name, email (optional), phone (optional), and role (tenant/owner). Ensure first-time login forces role selection and profile completion.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enforce-role-based-access-control-rbac-across-frontend-routes-and-backend-methods-so-that-tenant-only-and-owner-only-actions-are-blocked-with-clear-errors-and-safe-ui-states",
+      "title": "Enforce role-based access control (RBAC) across frontend routes and backend methods so that tenant-only and owner-only actions are blocked with clear errors and safe UI states.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-owner-property-management-create-property-with-the-specified-fields-upload-multiple-images-implemented-as-image-urls-or-data-urls-with-explicit-size-limits-edit-property-delete-property-and-list-manage-only-the-owner-s-properties",
+      "title": "Implement Owner property management: create property with the specified fields, upload multiple images (implemented as image URLs or data-URLs with explicit size limits), edit property, delete property, and list/manage only the owner’s properties.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-tenant-property-browsing-property-listing-page-with-card-layout-and-property-detail-page-with-full-information-and-image-gallery",
+      "title": "Implement Tenant property browsing: property listing page with card layout and property detail page with full information and image gallery.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-search-filters-and-sorting-for-properties-search-by-pincode-and-city-filter-by-price-range-and-property-type-sort-by-price-low-to-high-and-high-to-low",
+      "title": "Add search, filters, and sorting for properties: search by pincode and city; filter by price range and property type; sort by price low-to-high and high-to-low.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-rental-request-workflow-tenants-can-send-a-rental-request-to-a-property-owner-owners-can-view-requests-per-property-and-accept-reject-tenants-can-view-their-sent-requests-and-statuses",
+      "title": "Implement rental request workflow: tenants can send a rental request to a property owner; owners can view requests per property and accept/reject; tenants can view their sent requests and statuses.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-wishlist-savedproperties-tenants-can-save-unsave-properties-view-saved-properties-in-their-dashboard-and-see-saved-state-on-listing-detail-pages",
+      "title": "Implement wishlist (SavedProperties): tenants can save/unsave properties, view saved properties in their dashboard, and see saved state on listing/detail pages.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-dashboards-tenant-dashboard-profile-info-saved-properties-sent-requests-and-owner-dashboard-stats-total-properties-total-requests-manage-properties-manage-requests",
+      "title": "Build dashboards: Tenant dashboard (profile info, saved properties, sent requests) and Owner dashboard (stats: total properties, total requests; manage properties; manage requests).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-clean-responsive-ui-shell-with-a-consistent-modern-theme-using-tailwind-navbar-with-login-profile-menu-footer-and-consistent-layout-components-choose-a-coherent-visual-theme-not-blue-purple-and-apply-it-across-the-app",
+      "title": "Create a clean, responsive UI shell with a consistent modern theme using Tailwind: navbar with login/profile menu, footer, and consistent layout components. Choose a coherent visual theme (not blue/purple) and apply it across the app.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-robust-security-and-dx-input-validation-centralized-error-handling-patterns-and-clear-environment-config-documentation-appropriate-for-an-internet-computer-deployment",
+      "title": "Add robust security and DX: input validation, centralized error handling patterns, and clear environment/config documentation appropriate for an Internet Computer deployment.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-project-documentation-inside-the-repo-api-method-list-backend-candid-interface-level-frontend-page-component-list-data-model-descriptions-as-a-replacement-for-mongodb-schema-step-by-step-setup-and-deployment-guide-internet-computer",
+      "title": "Provide project documentation inside the repo: API method list (backend candid interface level), frontend page/component list, data model descriptions (as a replacement for MongoDB schema), step-by-step setup, and deployment guide (Internet Computer).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-generated-static-images-logo-hero-empty-states-from-frontend-public-assets-generated-and-use-them-in-the-ui-shell-and-key-empty-states",
+      "title": "Render generated static images (logo/hero/empty states) from frontend/public/assets/generated and use them in the UI shell and key empty states.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-perform-an-end-to-end-smoke-test-of-the-existing-frontend-flows-against-the-fixed-backend-login-with-internet-identity-profile-setup-create-property-as-owner-browse-properties-as-tenant-send-rental-request-accept-reject-as-owner-save-unsave-property-and-fix-any-regressions-caused-by-backend-changes",
+      "title": "Perform an end-to-end smoke test of the existing frontend flows against the fixed backend (login with Internet Identity, profile setup, create property as owner, browse properties as tenant, send rental request, accept/reject as owner, save/unsave property) and fix any regressions caused by backend changes.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-recurring-radix-shadcn-select-runtime-error-a-select-item-must-have-a-value-prop-that-is-not-an-empty-string-by-removing-any-selectitem-value-usages-and-ensuring-select-components-use-a-non-empty-sentinel-value-or-undefined-for-the-clear-default-all-option-while-preserving-the-current-filter-behavior-and-placeholder-rendering",
+      "title": "Fix the recurring Radix/Shadcn Select runtime error \"A <Select.Item /> must have a value prop that is not an empty string\" by removing any <SelectItem value=\"\"> usages and ensuring Select components use a non-empty sentinel value (or undefined) for the \"clear/default/all\" option, while preserving the current filter behavior and placeholder rendering.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-audit-other-select-usages-in-the-frontend-and-update-any-additional-selectitem-definitions-that-use-an-empty-string-value-so-they-comply-with-radix-shadcn-requirements-without-changing-user-facing-behavior",
+      "title": "Audit other Select usages in the frontend and update any additional SelectItem definitions that use an empty string value so they comply with Radix/Shadcn requirements, without changing user-facing behavior.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ship-the-fix-by-producing-a-new-production-deployment-so-the-live-environment-no-longer-shows-the-select-empty-string-error",
+      "title": "Ship the fix by producing a new production deployment so the live environment no longer shows the Select empty-string error.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Set up monorepo-style project structure (client/server) with clean folders (controllers, routes, models, middleware) and deployment-ready configuration",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement authentication system: signup/login, JWT auth, bcrypt password hashing, protected routes/APIs, logout",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add Google OAuth 2.0 login integrated with JWT session handling",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement role-based access control for Tenant vs Owner (route/API guards and permissions)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Create property CRUD for Owners: post property with required fields, edit/delete, and list/manage own properties",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Integrate Cloudinary for multiple image uploads for property listings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Build tenant browsing experience: property listing page (cards) + property detail page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add search, filter, and sorting for properties (pincode, city, price range, property type; sort low-high/high-low)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement rental request workflow: tenant sends request; owner views and accept/reject; tenant can view sent requests",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Implement saved/wishlist properties for tenants (save/view/remove)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Create dashboards: Tenant (profile, saved, sent requests) and Owner (stats, manage properties, manage requests)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Define MongoDB/Mongoose schemas and relationships for Users, Properties, RentalRequests, SavedProperties",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "UI/UX requirements: responsive React + Tailwind layout with navbar/footer, loading states, and error handling",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Security and robustness: input validation, protected APIs, centralized error handling, environment variables management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Provide documentation deliverables: API routes, frontend components list, setup guide, env format, and deployment guide (Vercel + Render)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Optional enhancements: email notifications, Google Maps integration, admin panel, pagination, SEO optimization",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Create the core data models in the Motoko canister for Users, Properties, RentalRequests, and SavedProperties (wishlist) and expose typed CRUD/query methods to support the app flows.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Fix any Motoko compilation errors in `backend/main.mo` by correcting collection/iterator operations (e.g., sorting, filtering, finding, mapping) so the canister builds successfully on the Internet Computer toolchain.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Ensure all property listing query methods return deterministic, correctly-ordered results without relying on unsupported/incorrect sort calls (e.g., `getAllProperties`, `getOwnerProperties`, and the city/pincode/price/type query helpers).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Fix wishlist (Saved Properties) backend logic so `saveProperty`, `unsaveProperty`, `getSavedProperties`, and `isPropertySaved` work correctly with the chosen in-memory data structures and do not rely on unsupported array helper methods.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Rental Property Platform (Tenants & Owners) on Internet Computer (React + Motoko + Internet Identity)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

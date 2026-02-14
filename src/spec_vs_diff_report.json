@@ -1,0 +1,43 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T11:20:28.057Z",
+  "summary": "The diff updates PropertySearchFilters to avoid empty-string SelectItem values by introducing a non-empty clear sentinel, but it also includes an unexpected backend canister change. The repo-wide audit/removal of other empty-string SelectItem usages and an actual production deployment are not evidenced by the provided diff summary.",
+  "missing_requirements": [
+    {
+      "id": "REQ-19",
+      "requirement": "Audit other Select usages in the frontend and update any additional SelectItem definitions that use an empty string value so they comply with Radix/Shadcn requirements, without changing user-facing behavior.",
+      "reason": "The diff summary only shows a concrete change in PropertySearchFilters plus documentation updates. There is no evidence of other Select components being updated or a repo-wide elimination of `<SelectItem value=\"\">` usages.",
+      "evidence": [
+        "frontend/src/components/properties/PropertySearchFilters.tsx",
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "requirement": "Ship the fix by producing a new production deployment so the live environment no longer shows the Select empty-string error.",
+      "reason": "A deployment guide document was added, but the diff summary does not provide evidence of an actual production deployment or any deployment-related config/CI/release change that would satisfy the acceptance criteria (live build updated).",
+      "evidence": [
+        "frontend/docs/deployment.md"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend canister (Motoko) code changes despite the request being a frontend-only runtime error fix and explicitly constraining the backend/auth interface to remain unchanged.",
+      "reason": "BuildRequest constraints state the fix must be frontend-only and the backend canister interface unchanged, but the diff includes modifications to `backend/main.mo`.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/README.md",
+    "frontend/docs/deployment.md",
+    "frontend/src/components/properties/PropertySearchFilters.tsx",
+    "project_state.json"
+  ]
+}
